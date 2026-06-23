@@ -1,0 +1,69 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: olist_postgres
+
+    environment:
+      POSTGRES_USER: olist_user
+      POSTGRES_PASSWORD: olist_password
+      POSTGRES_DB: olist_db
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U olist_user -d olist_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  airflow:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+
+    image: olist-airflow:3.2.2
+    container_name: olist_airflow
+    command: standalone
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Australia/Sydney
+
+      DATABASE_URL: postgresql+psycopg2://olist_user:olist_password@postgres:5432/olist_db
+
+      OLIST_DB_HOST: postgres
+      OLIST_DB_PORT: "5432"
+      OLIST_DB_NAME: olist_db
+      OLIST_DB_USER: olist_user
+      OLIST_DB_PASSWORD: olist_password
+
+    ports:
+      - "8081:8080"
+
+    volumes:
+      - airflow_data:/opt/airflow
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./airflow/dbt:/opt/airflow/dbt:ro
+
+      - ./data:/opt/airflow/project/data:ro
+      - ./scripts:/opt/airflow/project/scripts:ro
+      - ./models:/opt/airflow/project/models:ro
+      - ./macros:/opt/airflow/project/macros:ro
+      - ./dbt_project.yml:/opt/airflow/project/dbt_project.yml:ro
+
+      - ./airflow/dbt_logs:/opt/airflow/project/logs
+      - ./airflow/dbt_target:/opt/airflow/project/target
+
+volumes:
+  postgres_data:
+  airflow_data:

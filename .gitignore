@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Raw data
+data/raw/*.csv
+
+# Environment secrets
+.env
+.env.example
+
+# dbt generated files
+target/
+logs/
+dbt_packages/
+
+# Airflow generated files
+airflow/logs/
+airflow/dbt_logs/
+airflow/dbt_target/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

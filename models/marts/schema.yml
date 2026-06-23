@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: customer_order_summary
+    description: "Customer-level order and payment summary."
+    columns:
+      - name: customer_unique_id
+        description: "Unique identifier for a customer."
+        tests:
+          - not_null
+
+      - name: total_orders
+        description: "Number of orders placed by the customer."
+        tests:
+          - not_null
+
+  - name: sales_by_category
+    description: "Sales and revenue summary by product category."
+    columns:
+      - name: product_category
+        description: "English product category name."
+        tests:
+          - not_null
+          - unique
+
+      - name: total_revenue
+        description: "Product price plus freight revenue."
+        tests:
+          - not_null
+
+  - name: seller_performance
+    description: "Order and revenue performance for each seller."
+    columns:
+      - name: seller_id
+        description: "Unique seller identifier."
+        tests:
+          - not_null
+          - unique
+
+      - name: total_orders
+        description: "Number of orders handled by the seller."
+        tests:
+          - not_null

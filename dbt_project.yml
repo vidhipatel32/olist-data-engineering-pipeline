@@ -1,0 +1,16 @@
+name: "olist_ecommerce"
+version: "1.0.0"
+config-version: 2
+
+profile: "olist_ecommerce"
+
+model-paths: ["models"]
+
+models:
+  olist_ecommerce:
+    staging:
+      +materialized: view
+
+    marts:
+      +schema: marts
+      +materialized: table

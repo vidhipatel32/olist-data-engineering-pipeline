@@ -1,0 +1,10 @@
+.git
+.venv
+__pycache__
+*.pyc
+data
+logs
+target
+airflow/logs
+airflow/dbt_logs
+airflow/dbt_target
